@@ -1,0 +1,162 @@
+#VRML_SIM R2027a utf8
+
+
+PROTO CarWheel [
+  field SFVec3f translation 0 0 0
+] {
+  Pose {
+    translation IS translation
+    children [
+      Pose {
+        translation 0 0 0
+        rotation 1 0 0 1.570796
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.049 0.058 0.065 roughness 0.94 metalness 0 }
+            geometry Cylinder { radius 0.174 height 0.103 subdivision 32 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 -0.054 0
+        rotation 1 0 0 1.570796
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.062 0.080 0.093 roughness 0.55 metalness 0.08 }
+            geometry Cylinder { radius 0.114 height 0.012 subdivision 24 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 -0.064 0.053
+        rotation 0 1 0 0
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.62 0.70 0.72 roughness 0.32 metalness 0.52 }
+            geometry Box { size 0.024 0.011 0.082 }
+          }
+        ]
+      }
+      Pose {
+        translation 0.050406 -0.064 0.016378
+        rotation 0 1 0 1.256637
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.62 0.70 0.72 roughness 0.32 metalness 0.52 }
+            geometry Box { size 0.024 0.011 0.082 }
+          }
+        ]
+      }
+      Pose {
+        translation 0.031153 -0.064 -0.042878
+        rotation 0 1 0 2.513274
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.62 0.70 0.72 roughness 0.32 metalness 0.52 }
+            geometry Box { size 0.024 0.011 0.082 }
+          }
+        ]
+      }
+      Pose {
+        translation -0.031153 -0.064 -0.042878
+        rotation 0 1 0 3.769911
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.62 0.70 0.72 roughness 0.32 metalness 0.52 }
+            geometry Box { size 0.024 0.011 0.082 }
+          }
+        ]
+      }
+      Pose {
+        translation -0.050406 -0.064 0.016378
+        rotation 0 1 0 5.026548
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.62 0.70 0.72 roughness 0.32 metalness 0.52 }
+            geometry Box { size 0.024 0.011 0.082 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 -0.067 0
+        rotation 1 0 0 1.570796
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.62 0.70 0.72 roughness 0.32 metalness 0.52 }
+            geometry Cylinder { radius 0.041 height 0.016 subdivision 24 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.054 0
+        rotation 1 0 0 1.570796
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.062 0.080 0.093 roughness 0.55 metalness 0.08 }
+            geometry Cylinder { radius 0.114 height 0.012 subdivision 24 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.064 0.053
+        rotation 0 1 0 0
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.62 0.70 0.72 roughness 0.32 metalness 0.52 }
+            geometry Box { size 0.024 0.011 0.082 }
+          }
+        ]
+      }
+      Pose {
+        translation 0.050406 0.064 0.016378
+        rotation 0 1 0 1.256637
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.62 0.70 0.72 roughness 0.32 metalness 0.52 }
+            geometry Box { size 0.024 0.011 0.082 }
+          }
+        ]
+      }
+      Pose {
+        translation 0.031153 0.064 -0.042878
+        rotation 0 1 0 2.513274
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.62 0.70 0.72 roughness 0.32 metalness 0.52 }
+            geometry Box { size 0.024 0.011 0.082 }
+          }
+        ]
+      }
+      Pose {
+        translation -0.031153 0.064 -0.042878
+        rotation 0 1 0 3.769911
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.62 0.70 0.72 roughness 0.32 metalness 0.52 }
+            geometry Box { size 0.024 0.011 0.082 }
+          }
+        ]
+      }
+      Pose {
+        translation -0.050406 0.064 0.016378
+        rotation 0 1 0 5.026548
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.62 0.70 0.72 roughness 0.32 metalness 0.52 }
+            geometry Box { size 0.024 0.011 0.082 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.067 0
+        rotation 1 0 0 1.570796
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.62 0.70 0.72 roughness 0.32 metalness 0.52 }
+            geometry Cylinder { radius 0.041 height 0.016 subdivision 24 }
+          }
+        ]
+      }
+    ]
+  }
+}
