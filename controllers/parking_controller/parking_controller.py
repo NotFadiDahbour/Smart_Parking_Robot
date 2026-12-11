@@ -1,76 +1,72 @@
-"""M2 demo controller. Webots supplies the controller module at launch."""
+"""Native adapter. No Supervisor access, GPS, compass or obstacle coordinates."""
+import argparse
+import json
 import math
-
 from controller import Robot
-from config import TIMEOUT
-from route import route_command
+from config import LAYOUT,SCAN_TICKS
+from navigation import Mission
+from data_logger import telemetry
+from dashboard import Dashboard
 
 
 def main():
-    robot = Robot()
-    step_ms = int(robot.getBasicTimeStep())
-    dt = step_ms / 1000
-
+    p=argparse.ArgumentParser()
+    p.add_argument('--target',default='P03')
+    p.add_argument('--auto',action='store_true')
+    p.add_argument('--start',nargs=3,type=float,default=LAYOUT['start'])
+    p.add_argument('--encoder-scale',nargs=2,type=float,default=[1.,1.])
+    args=p.parse_args()
+    robot=Robot()
+    step=int(robot.getBasicTimeStep())
+    mission=Mission(args.start,args.target,args.auto)
     def device(name):
-        found = robot.getDevice(name)
-        if found is None:
-            raise RuntimeError(f'Missing device {name!r} in ParkingRobot.proto')
-        return found
+        part=robot.getDevice(name)
+        if part is None: raise ValueError(f'Missing Webots device {name}')
+        return part
+    motors=[device(s+' wheel motor') for s in ('left','right')]
+    enc=[device(s+' wheel sensor') for s in ('left','right')]
+    lidar=device('lidar')
+    led=device('status')
+    display=Dashboard(device('navigation map'))
+    reference_gps=device('gps')  # Display/evaluation only. Never passed to Mission.
+    reference_gps.enable(step*SCAN_TICKS)
+    for m in motors:
+        m.setPosition(float('inf'))
+        m.setVelocity(0.)
+    for e in enc:e.enable(step)
+    lidar.enable(step*SCAN_TICKS)
+    lidar.enablePointCloud()
+    print(f'[INIT] ENU map. LiDAR {lidar.getHorizontalResolution()} samples, '
+          f'{lidar.getFov():.3f} rad, {lidar.getMinRange():.2f}–{lidar.getMaxRange():.1f} m.',flush=True)
+    previous=None
+    tick=0
+    while robot.step(step)!=-1:
+        tick+=1
+        now=robot.getTime()
+        raw=[e.getValue() for e in enc]
+        sensed=[a*b for a,b in zip(raw,args.encoder_scale)]
+        points=None
+        if tick%SCAN_TICKS==0:
+            cloud=lidar.getPointCloud()
+            if cloud and any(not math.isnan(p.x) and not math.isnan(p.y) for p in cloud):
+                points=[(p.x,p.y,p.z) for p in cloud]
+        cmd=mission.step(now,step/1000,sensed,points)
+        for m,value in zip(motors,cmd):m.setVelocity(value)
+        changed=previous!=mission.state
+        if changed:
+            print(f'[{now:5.1f}] {mission.state}  {mission.target}  '
+                  f'plans={len(mission.plans)}  {mission.reason}',flush=True)
+            led.set({'PARKED':2,'FAILED':3,'WAITING':4,'OBSTACLE_DETECTED':4,
+                     'REPLANNING':4}.get(mission.state,1))
+            previous=mission.state
+        if tick%SCAN_TICKS==0 or changed:
+            packet=telemetry(mission,now,raw,cmd)
+            packet['plan_count']=len(mission.plans)
+            if mission.plans:
+                packet['latest_plan']=mission.plans[-1]
+            robot.setCustomData(json.dumps(packet,allow_nan=False))
+        if tick%24==0 or changed:
+            display.draw(mission,now,reference_gps.getValues()[:2])
 
-    motors = [device(f'{side} wheel motor') for side in ('left', 'right')]
-    encoders = [device(f'{side} wheel sensor') for side in ('left', 'right')]
-    gps, compass = device('gps'), device('compass')
-    led = device('status')
-    device('lidar')  # Installed and available for M3. Scans cost GPU time.
-    for motor in motors:
-        motor.setPosition(float('inf'))
-        motor.setVelocity(0.0)
-    for sensor in [*encoders, gps, compass]:
-        sensor.enable(step_ms)
-
-    previous_angles = None
-    stationary_time = 0.0
-    stage = ''
-    parked = False
-    settling = False
-    led.set(1)
-    print('M2 ready | motors, encoders, GPS, compass, LiDAR and status LED detected.', flush=True)
-    while robot.step(step_ms) != -1:
-        if parked:
-            continue
-        x, y, _ = gps.getValues()
-        north = compass.getValues()
-        angles = [encoder.getValue() for encoder in encoders]
-        if robot.getTime() < 0.5:
-            continue
-        if robot.getTime() > TIMEOUT or not all(math.isfinite(v) for v in (x, y, *north, *angles)):
-            for motor in motors:
-                motor.setVelocity(0.0)
-            led.set(3)
-            print('M2 stopped | sensor fault or route timeout.', flush=True)
-            return
-
-        # In ENU, north in the body frame is (sin(yaw), cos(yaw), 0).
-        current, left, right = route_command(x, y, math.atan2(north[0], north[1]))
-        settling = settling or current == 'Settling in P03'
-        if settling:
-            current, left, right = 'Settling in P03', 0.0, 0.0
-        for motor, velocity in zip(motors, (left, right)):
-            motor.setVelocity(velocity)
-        if stage != current:
-            print(f'{robot.getTime():5.1f} s | {current}', flush=True)
-            stage = current
-
-        if settling and previous_angles is not None:
-            peak_rate = max(abs(a - b) / dt for a, b in zip(angles, previous_angles))
-            stationary_time = stationary_time + dt if peak_rate < 0.03 else 0.0
-            if stationary_time >= 0.5:
-                led.set(2)
-                robot.setCustomData('parked:P03')
-                print(f'{robot.getTime():5.1f} s | Parked in P03 at ({x:.2f}, {y:.2f}) m.', flush=True)
-                parked = True
-        previous_angles = angles
-
-
-if __name__ == '__main__':
+if __name__=='__main__':
     main()

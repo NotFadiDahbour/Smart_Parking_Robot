@@ -6,9 +6,11 @@ EXTERNPROTO "../protos/EntrySign.proto"
 EXTERNPROTO "../protos/Bollard.proto"
 EXTERNPROTO "../protos/Planter.proto"
 
+EXTERNPROTO "../protos/RoadWorks.proto"
+
 WorldInfo {
   title "Smart Parking | Mobility Lab"
-  info [ "DA480 milestone 2 - automated docking in P03" ]
+  info [ "DA480 M3 - encoder navigation and online replanning" ]
   coordinateSystem "ENU"
   basicTimeStep 16
   randomSeed 480
@@ -987,4 +989,33 @@ Pose {
 
 DEF SHUTTLE ParkingRobot {
   translation -4.68 0 0.002
+}
+
+DEF TARGET_MARK Pose {
+  translation 1 2.24 0.006
+  children [
+    Pose { translation -0.79 0 0 children [ Shape {
+      appearance PBRAppearance { baseColor 0.18 0.90 0.55 emissiveColor 0.03 0.27 0.10 metalness 0 }
+      geometry Box { size 0.045 2.26 0.006 } castShadows FALSE
+    } ] }
+    Pose { translation 0.79 0 0 children [ Shape {
+      appearance PBRAppearance { baseColor 0.18 0.90 0.55 emissiveColor 0.03 0.27 0.10 metalness 0 }
+      geometry Box { size 0.045 2.26 0.006 } castShadows FALSE
+    } ] }
+    Pose { translation 0 1.11 0 children [ Shape {
+      appearance PBRAppearance { baseColor 0.18 0.90 0.55 emissiveColor 0.03 0.27 0.10 metalness 0 }
+      geometry Box { size 1.6 0.045 0.006 } castShadows FALSE
+    } ] }
+    Pose { translation 0 -1.11 0 children [ Shape {
+      appearance PBRAppearance { baseColor 0.18 0.90 0.55 emissiveColor 0.03 0.27 0.10 metalness 0 }
+      geometry Box { size 1.6 0.045 0.006 } castShadows FALSE
+    } ] }
+  ]
+}
+DEF WORKS RoadWorks { }
+DEF MONITOR Robot {
+  name "Scenario monitor"
+  supervisor TRUE
+  controller "scenario_monitor"
+  window "<none>"
 }

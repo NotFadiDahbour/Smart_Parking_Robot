@@ -1,1 +1,2 @@
-# No pip packages are required. The Webots controller module ships with Webots R2027a.
+# The navigation controller uses Python's standard library and Webots' bundled controller API.
+# Optional chart dependency is listed in analysis/requirements.txt.

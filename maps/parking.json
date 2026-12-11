@@ -1,0 +1,454 @@
+{
+  "origin": [
+    -5.4,
+    -4.1
+  ],
+  "size": [
+    10.8,
+    8.2
+  ],
+  "resolution": 0.1,
+  "start": [
+    -4.68,
+    0,
+    0
+  ],
+  "entrance": [
+    -5.2,
+    0
+  ],
+  "obstacles": [
+    {
+      "name": "north curb",
+      "x": 0.0,
+      "y": 3.94,
+      "width": 10.54,
+      "depth": 0.17,
+      "bottom": 0.0,
+      "top": 0.14
+    },
+    {
+      "name": "south curb",
+      "x": 0.0,
+      "y": -3.94,
+      "width": 10.54,
+      "depth": 0.17,
+      "bottom": 0.0,
+      "top": 0.14
+    },
+    {
+      "name": "east curb",
+      "x": 5.2,
+      "y": 0.0,
+      "width": 0.17,
+      "depth": 7.72,
+      "bottom": 0.0,
+      "top": 0.14
+    },
+    {
+      "name": "north entry curb",
+      "x": -5.2,
+      "y": 2.46,
+      "width": 0.17,
+      "depth": 2.81,
+      "bottom": 0.0,
+      "top": 0.14
+    },
+    {
+      "name": "south entry curb",
+      "x": -5.2,
+      "y": -2.46,
+      "width": 0.17,
+      "depth": 2.81,
+      "bottom": 0.0,
+      "top": 0.14
+    },
+    {
+      "name": "P01 wheel stop",
+      "x": -3.0,
+      "y": 3.55,
+      "width": 0.9,
+      "depth": 0.13,
+      "bottom": 0.0,
+      "top": 0.096
+    },
+    {
+      "name": "car P01",
+      "x": -3.0,
+      "y": 2.46,
+      "width": 0.91,
+      "depth": 1.97,
+      "bottom": 0.0,
+      "top": 0.72
+    },
+    {
+      "name": "P02 wheel stop",
+      "x": -1.0,
+      "y": 3.55,
+      "width": 0.9,
+      "depth": 0.13,
+      "bottom": 0.0,
+      "top": 0.096
+    },
+    {
+      "name": "car P02",
+      "x": -1.0,
+      "y": 2.46,
+      "width": 0.91,
+      "depth": 1.97,
+      "bottom": 0.0,
+      "top": 0.72
+    },
+    {
+      "name": "P03 wheel stop",
+      "x": 1.0,
+      "y": 3.55,
+      "width": 0.9,
+      "depth": 0.13,
+      "bottom": 0.0,
+      "top": 0.096
+    },
+    {
+      "name": "P04 wheel stop",
+      "x": 3.0,
+      "y": 3.55,
+      "width": 0.9,
+      "depth": 0.13,
+      "bottom": 0.0,
+      "top": 0.096
+    },
+    {
+      "name": "car P04",
+      "x": 3.0,
+      "y": 2.46,
+      "width": 0.91,
+      "depth": 1.97,
+      "bottom": 0.0,
+      "top": 0.72
+    },
+    {
+      "name": "P05 wheel stop",
+      "x": -3.0,
+      "y": -3.55,
+      "width": 0.9,
+      "depth": 0.13,
+      "bottom": 0.0,
+      "top": 0.096
+    },
+    {
+      "name": "P06 wheel stop",
+      "x": -1.0,
+      "y": -3.55,
+      "width": 0.9,
+      "depth": 0.13,
+      "bottom": 0.0,
+      "top": 0.096
+    },
+    {
+      "name": "car P06",
+      "x": -1.0,
+      "y": -2.46,
+      "width": 0.91,
+      "depth": 1.97,
+      "bottom": 0.0,
+      "top": 0.72
+    },
+    {
+      "name": "P07 wheel stop",
+      "x": 1.0,
+      "y": -3.55,
+      "width": 0.9,
+      "depth": 0.13,
+      "bottom": 0.0,
+      "top": 0.096
+    },
+    {
+      "name": "P08 wheel stop",
+      "x": 3.0,
+      "y": -3.55,
+      "width": 0.9,
+      "depth": 0.13,
+      "bottom": 0.0,
+      "top": 0.096
+    },
+    {
+      "name": "car P08",
+      "x": 3.0,
+      "y": -2.46,
+      "width": 0.91,
+      "depth": 1.97,
+      "bottom": 0.0,
+      "top": 0.72
+    },
+    {
+      "name": "entrance sign",
+      "x": -4.55,
+      "y": 1.89,
+      "width": 0.1,
+      "depth": 0.13,
+      "bottom": 0.0,
+      "top": 0.8
+    },
+    {
+      "name": "entrance sign",
+      "x": -4.55,
+      "y": 1.89,
+      "width": 1.55,
+      "depth": 0.13,
+      "bottom": 0.635,
+      "top": 1.085
+    },
+    {
+      "name": "bollard 1",
+      "x": -5.02,
+      "y": -0.93,
+      "width": 0.156,
+      "depth": 0.156,
+      "bottom": 0.0,
+      "top": 0.316
+    },
+    {
+      "name": "bollard 2",
+      "x": -5.02,
+      "y": 0.93,
+      "width": 0.156,
+      "depth": 0.156,
+      "bottom": 0.0,
+      "top": 0.316
+    },
+    {
+      "name": "bollard 3",
+      "x": -4.08,
+      "y": 0.93,
+      "width": 0.156,
+      "depth": 0.156,
+      "bottom": 0.0,
+      "top": 0.316
+    },
+    {
+      "name": "bollard 4",
+      "x": 4.72,
+      "y": -0.72,
+      "width": 0.156,
+      "depth": 0.156,
+      "bottom": 0.0,
+      "top": 0.316
+    },
+    {
+      "name": "bollard 5",
+      "x": 4.72,
+      "y": 0.72,
+      "width": 0.156,
+      "depth": 0.156,
+      "bottom": 0.0,
+      "top": 0.316
+    },
+    {
+      "name": "raised entrance barrier",
+      "x": -4.12,
+      "y": -1.06,
+      "width": 0.2,
+      "depth": 0.22,
+      "bottom": 0.0,
+      "top": 0.56
+    },
+    {
+      "name": "planter reserve",
+      "x": -4.71,
+      "y": 3.25,
+      "width": 0.72,
+      "depth": 0.72,
+      "bottom": 0,
+      "top": 1.4
+    },
+    {
+      "name": "planter reserve",
+      "x": 4.64,
+      "y": 3.18,
+      "width": 0.72,
+      "depth": 0.72,
+      "bottom": 0,
+      "top": 1.4
+    },
+    {
+      "name": "planter reserve",
+      "x": 4.65,
+      "y": -2.98,
+      "width": 0.72,
+      "depth": 0.72,
+      "bottom": 0,
+      "top": 1.4
+    },
+    {
+      "name": "planter reserve",
+      "x": -4.68,
+      "y": -3.08,
+      "width": 0.72,
+      "depth": 0.72,
+      "bottom": 0,
+      "top": 1.4
+    }
+  ],
+  "bays": {
+    "P01": {
+      "center": [
+        -3,
+        2.265
+      ],
+      "size": [
+        1.7,
+        2.43
+      ],
+      "occupied": true,
+      "goal": [
+        -3,
+        2.24
+      ],
+      "approach": [
+        -3,
+        0.8
+      ],
+      "yaw": 1.5707963267948966
+    },
+    "P02": {
+      "center": [
+        -1,
+        2.265
+      ],
+      "size": [
+        1.7,
+        2.43
+      ],
+      "occupied": true,
+      "goal": [
+        -1,
+        2.24
+      ],
+      "approach": [
+        -1,
+        0.8
+      ],
+      "yaw": 1.5707963267948966
+    },
+    "P03": {
+      "center": [
+        1,
+        2.265
+      ],
+      "size": [
+        1.7,
+        2.43
+      ],
+      "occupied": false,
+      "goal": [
+        1,
+        2.24
+      ],
+      "approach": [
+        1,
+        0.8
+      ],
+      "yaw": 1.5707963267948966
+    },
+    "P04": {
+      "center": [
+        3,
+        2.265
+      ],
+      "size": [
+        1.7,
+        2.43
+      ],
+      "occupied": true,
+      "goal": [
+        3,
+        2.24
+      ],
+      "approach": [
+        3,
+        0.8
+      ],
+      "yaw": 1.5707963267948966
+    },
+    "P05": {
+      "center": [
+        -3,
+        -2.265
+      ],
+      "size": [
+        1.7,
+        2.43
+      ],
+      "occupied": false,
+      "goal": [
+        -3,
+        -2.24
+      ],
+      "approach": [
+        -3,
+        -0.8
+      ],
+      "yaw": -1.5707963267948966
+    },
+    "P06": {
+      "center": [
+        -1,
+        -2.265
+      ],
+      "size": [
+        1.7,
+        2.43
+      ],
+      "occupied": true,
+      "goal": [
+        -1,
+        -2.24
+      ],
+      "approach": [
+        -1,
+        -0.8
+      ],
+      "yaw": -1.5707963267948966
+    },
+    "P07": {
+      "center": [
+        1,
+        -2.265
+      ],
+      "size": [
+        1.7,
+        2.43
+      ],
+      "occupied": false,
+      "goal": [
+        1,
+        -2.24
+      ],
+      "approach": [
+        1,
+        -0.8
+      ],
+      "yaw": -1.5707963267948966
+    },
+    "P08": {
+      "center": [
+        3,
+        -2.265
+      ],
+      "size": [
+        1.7,
+        2.43
+      ],
+      "occupied": true,
+      "goal": [
+        3,
+        -2.24
+      ],
+      "approach": [
+        3,
+        -0.8
+      ],
+      "yaw": -1.5707963267948966
+    }
+  }
+}

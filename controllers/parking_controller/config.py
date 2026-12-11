@@ -1,15 +1,17 @@
-"""ENU map coordinates in metres. The robot's local +X axis points forward."""
-from math import pi
+"""Metres, seconds, radians. ENU world, +x forward in the robot frame."""
+from pathlib import Path
+import json
 
-START = (-4.68, 0.0)
-TARGET = (1.0, 2.24)  # P03
-TURN_RADIUS = 0.76
-TURN_START_X = TARGET[0] - TURN_RADIUS
-TURN_LENGTH = pi * TURN_RADIUS / 2
-WHEEL_RADIUS = 0.095
-TRACK_WIDTH = 0.42  # centre to centre
-CRUISE_SPEED = 0.215
-BEND_SPEED = 0.155
-LOOKAHEAD = 0.28
-STOP_DISTANCE = 0.035
-TIMEOUT = 65.0
+ROOT = Path(__file__).resolve().parents[2]
+LAYOUT = json.loads((ROOT / 'maps/parking.json').read_text(encoding='utf-8'))
+RADIUS = 0.095
+TRACK = 0.42
+BODY_RADIUS = 0.38
+MARGIN = 0.085
+MAX_MOTOR = 8.0
+ACCEL = 6.0
+DT = 0.016
+SCAN_TICKS = 8
+SCAN_PERIOD = DT * SCAN_TICKS
+LIDAR_X = -0.072
+CRUISE = 0.25

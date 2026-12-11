@@ -6,6 +6,8 @@ PROTO ParkingRobot [
   field SFRotation rotation 0 0 1 0
   field SFString name "Parking Robot"
   field SFString controller "parking_controller"
+  field MFString controllerArgs []
+  field SFFloat treadContactWidth 0.010
   field SFString customData ""
 ] {
   Robot {
@@ -13,6 +15,7 @@ PROTO ParkingRobot [
     rotation IS rotation
     name IS name
     controller IS controller
+    controllerArgs IS controllerArgs
     customData IS customData
     window "<none>"
     children [
@@ -51,8 +54,14 @@ PROTO ParkingRobot [
               ]
             }
           ]
-          boundingObject Cylinder { radius 0.095 height 0.043 subdivision 24 }
-          physics Physics { density -1 mass 0.13 }
+          boundingObject Cylinder { radius 0.095 height IS treadContactWidth subdivision 24 }
+          # Preserve the inertia of the complete visible tire for either contact width.
+          physics Physics {
+            density -1
+            mass 0.13
+            centerOfMass [ 0 0 0 ]
+            inertiaMatrix [ 0.000313343333333 0.000313343333333 0.000586625, 0 0 0 ]
+          }
         }
       }
       HingeJoint {
@@ -90,8 +99,14 @@ PROTO ParkingRobot [
               ]
             }
           ]
-          boundingObject Cylinder { radius 0.095 height 0.043 subdivision 24 }
-          physics Physics { density -1 mass 0.13 }
+          boundingObject Cylinder { radius 0.095 height IS treadContactWidth subdivision 24 }
+          # Preserve the inertia of the complete visible tire for either contact width.
+          physics Physics {
+            density -1
+            mass 0.13
+            centerOfMass [ 0 0 0 ]
+            inertiaMatrix [ 0.000313343333333 0.000313343333333 0.000586625, 0 0 0 ]
+          }
         }
       }
       BallJoint {
@@ -294,13 +309,14 @@ PROTO ParkingRobot [
           }
         ]
       }
+      Display { name "navigation map" width 324 height 332 }
       GPS { name "gps" }
       Compass { name "compass" }
       Lidar { translation -0.072 0 0.376 name "lidar" fieldOfView 6.2831853 horizontalResolution 360 numberOfLayers 1 verticalFieldOfView 0.02 minRange 0.06 maxRange 8 }
       LED {
         name "status"
         translation 0.103 0 0.268
-        color [ 1 0.55 0.06, 0.10 1 0.39, 1 0.03 0.015 ]
+        color [ 0.12 0.54 1, 0.10 1 0.39, 1 0.03 0.015, 1 0.55 0.06 ]
         children [
           Shape {
             appearance PBRAppearance { baseColor 0.35 0.38 0.36 roughness 0.55 metalness 0 }

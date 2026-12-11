@@ -1,0 +1,5 @@
+A passed static expansion. 67 top-level nodes, 7 local PROTOs.
+B passed static expansion. 67 top-level nodes, 7 local PROTOs.
+C passed static expansion. 67 top-level nodes, 7 local PROTOs.
+D passed static expansion. 67 top-level nodes, 7 local PROTOs.
+E passed static expansion. 67 top-level nodes, 7 local PROTOs.

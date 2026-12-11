@@ -1,0 +1,7 @@
+{
+  "A": {"name":"Normal parking","target":"P03"},
+  "B": {"name":"Aisle works","target":"P03","at":6.4,"barrier":[-1.35,0.42,0.34,0.72]},
+  "C": {"name":"Alternative destination","target":"P07"},
+  "D": {"name":"Closed destination","target":"P03","at":5.0,"barrier":[1.0,2.24,1.65,1.94]},
+  "E": {"name":"Encoder scale sensitivity","target":"P03","start":[-4.68,0.035,0.035],"encoder_scale":[1.002,0.998]}
+}

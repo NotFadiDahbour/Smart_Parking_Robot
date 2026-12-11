@@ -1,104 +1,94 @@
-# Smart Parking Robot · DA480 M2
+# DA480 · Smart Parking Robot M3
 
-A miniature autonomous parking demonstration for **DA480 — Build a Smart Physical Robot**. A two-wheel robot enters from the west, follows a marked aisle, curves left into the green P03 bay and stops. M2 demonstrates physical motion and repeatable docking on a known course. The existing lot, wheel encoders and LiDAR are available for M3.
+An encoder-localized differential-drive robot parks on a known miniature lot. It calculates a route with A*, measures unexpected obstacles with a roof LiDAR, brakes, updates its map and can drive a detour. The default demonstration requests P03 and introduces an orange roadworks barrier after the robot starts.
 
-![Elevated geometry preview of the eight-bay parking court, entrance robot and green P03 dock](docs/geometry_preview.jpg)
+**Validation status.** The final independent rigid-body evaluation passed 11 of 11 feasible parking cases and the blocked-destination safety case. The 12 native Webots suite attempts stopped during Qt startup because the development sandbox could not connect to the display. Live Webots operation, reset, screenshots, video and Windows execution need a desktop check. No physical robot trials were performed. [Full results and acceptance checklist](docs/testing_report.md).
 
-*Independent render from the project geometry and saved camera. Live Webots lighting and materials still need desktop inspection.*
+The [illustrated student workbook](docs/M3_study_guide.pdf) walks through the map, wheel equations, an actual independent obstacle encounter and the desktop steps.
 
-## Open the simulation
+## Start the demonstration
 
-Use **Webots R2027a** and a Python 3 interpreter available to Webots. Python 3.14.4 loaded the release's native controller library on Ubuntu. The controller uses the standard library and the Webots-supplied `controller` module. There are no pip requirements.
-
-From the project directory on Linux, run
+Use Webots **R2027a**, Python 3 and the complete extracted project. Python 3.14.4 imported the installed Webots bindings during development. The controller needs no pip packages. Run the commands below from the folder containing this README.
 
 ```bash
 webots --mode=realtime worlds/smart_parking.wbt
 ```
 
-Alternatively, launch Webots, choose **File → Open World**, select `worlds/smart_parking.wbt`, and click **Run in real time** if paused. Keep the whole project folder together. Webots finds the controller by its directory and filename.
+Alternatively choose **File → Open World** in Webots. Open `worlds/smart_parking.wbt`, run in real time and look for the navigation map overlay and console state changes. For a recording start use `webots --mode=pause worlds/smart_parking.wbt`.
 
-## How the robot works
+| Scenario | Ubuntu command | What to observe |
+| --- | --- | --- |
+| A · Clear aisle | `python3 -B scenarios/launch.py A` | Initial plan, encoder tracking, north-facing dock in P03. |
+| B · Aisle works | `python3 -B scenarios/launch.py B` | Barrier appears, robot halts, orange cells appear, path changes and parking resumes. |
+| C · Alternative bay | `python3 -B scenarios/launch.py C` | Same algorithm reaches P07, facing south. Add `--trial 1` for P05. |
+| D · Closed destination | `python3 -B scenarios/launch.py D` | Physical closure covers P03. The robot waits, retries while stationary and reports NO_PATH. |
+| E · Encoder sensitivity | `python3 -B scenarios/launch.py E` | Offset and rotated known start, small opposing encoder scale errors. Compare the blue estimated trail with purple reference. |
 
-The white upper shell covers a navy deck and charcoal lower frame. The two driven wheels turn about parallel hinges, with a freely rotating ball caster supporting the rear. The front has white lamps and a forward chevron. A LiDAR tower and circular status light sit on top.
+The launcher configures a temporary world and opens Webots. Closing the window returns to the terminal. Each run has a unique log ID. Use `--target P05` to choose a bay, `--target P01 --auto` to request automatic fallback, or `--webots "full path to executable"`. P01, P02, P04, P06 and P08 are initially occupied. Automatic fallback prefers the requested bay if reachable, otherwise the reachable free bay with shortest calculated path length. Static bay occupancy comes from the layout. Newly observed blockage of the selected destination triggers waiting and bounded retries.
 
-| Device names in the PROTO | Purpose |
+## Changes from M2
+
+| M2 | M3 |
 | --- | --- |
-| `left wheel motor`, `right wheel motor` | Apply torque to separate wheel hinges. Positive wheel speed drives forward. |
-| `left wheel sensor`, `right wheel sensor` | Measure wheel angle in radians. Changes between samples confirm when both wheels have stopped. |
-| `gps`, `compass` | Supply simulation position and north direction for M2 steering. |
-| `lidar` | Single-layer, 360-sample horizontal scan with an 8 m range. The device is present and scans are disabled during M2. |
-| `status` | Amber while driving, green after parking and red on a sensor fault or timeout. |
+| Prewritten straight–arc–straight route | A* searches the inflated parking grid from the current estimated pose. Each bay defines only its entry point and desired docking pose. |
+| Simulated GPS and compass steer the motors | Wheel encoders integrate position and heading. GPS draws a reference on the dashboard. The Supervisor evaluates true motion separately. |
+| LiDAR installed with scans disabled | 360-point LiDAR updates every 128 ms. Confirmed returns add temporary obstacles. A separate scan safety check can veto motor commands. |
+| Fixed P03 paint | A movable green floor outline identifies the selected bay. Original cars, site furniture, chassis and camera are reused. |
+| Fixed-course stop | Position, heading and encoder rest checks, independent body-motion evaluation, structured logs and charts. |
 
-The robot samples its sensors every 16 ms. It aims 28 cm ahead along a predefined straight line, a quarter circle and a final straight line. A lookahead point to its left makes the right wheel turn faster. This approach is called **pure pursuit**. Motor acceleration limits smooth the speed changes. Cruise speed is 0.215 m/s and bend speed is 0.155 m/s.
-
-Within 3.5 cm of the destination the controller commands both motors to zero. It waits for both encoders to measure less than 0.03 rad/s for half a second, turns the light green and prints the parking position. The normal demo uses a Webots `Robot` controller. Wheel torques and ground contact produce the motion.
-
-**M2 assumption.** The GPS and compass give the controller an ideal simulation pose. Wheel encoders confirm the stop. The route and target are chosen in advance. An object placed in the aisle can obstruct the robot because M2 has no obstacle-avoidance behavior.
-
-## Project files
-
-```text
-worlds/smart_parking.wbt                 Layout, collisions, lighting and camera
-protos/ParkingRobot.proto                Chassis, joints and devices
-protos/ParkedCar.proto, CarWheel.proto   Reusable painted vehicles
-protos/EntrySign.proto, Bollard.proto,
-       Planter.proto                     Reusable site furniture
-assets/court.jpg, entry.png              Local surface artwork
-controllers/parking_controller/
-    parking_controller.py                Webots devices and demo lifecycle
-    config.py                            Target, turn radius and dimensions
-    route.py                             Fixed-route steering law
-docs/environment_layout.md               Geometry and coordinate reference
-docs/M2_demo_guide.md                    Reset, views, capture and presentation
-docs/geometry_preview.jpg                Independent geometry render
-tests/test_route.py                      Three portable steering checks
-tests/run_webots.py, tests/observer/     Desktop physics acceptance check
-requirements.txt, .gitignore             Dependency and generated-file notes
-```
-
-## Verification
-
-From the project directory, run the portable tests and then the desktop Webots check.
+## Test and analyze
 
 ```bash
 python3 -B -m unittest discover -s tests -v
-python3 -B tests/run_webots.py --runs 3 --capture captures
+python3 -B tests/check_worlds.py
+python3 -B tests/run_suite.py webots
+python3 -B tests/run_suite.py webots --paired
+python3 -B analysis/charts.py --backend webots
 ```
 
-The second command launches three fresh instances in sequence, using temporary copies of the demo with an additional test-only Supervisor. It observes the start, aisle crossing, contacts, tilt, docking pose and one second of rest after the robot's own parking confirmation. The first successful capture run saves actual Webots views as `captures/entrance.png` and `captures/parked.png`. Use a fresh output directory to retain older captures. Allow up to four minutes of wall-clock time per instance. Check the Webots console for asset or parsing messages as well as the runner's result.
+The first native suite runs 12 cases with the final tread. The paired suite runs 24 matched cases including the baseline. The runner returns a nonzero exit status if any case fails its acceptance checks or the simulator cannot start. Every attempted launch remains in the attempts CSV. To capture genuine desktop views use `python3 -B scenarios/launch.py B --capture captures/B`, wait for the terminal state and one further second, then close Webots.
 
-| Check performed during development | Result |
+To reproduce the independent evaluation on Linux with the existing Webots ODE development headers, compiler and library, use the following commands. The build goes into a temporary directory. Use `--webots-home /path/to/webots` if needed.
+
+```bash
+python3 -B tests/run_suite.py ode --paired
+python3 -B analysis/charts.py --backend ode
+```
+
+Charting requires Pillow. The development machine already had it. On a machine that needs it, create a separate analysis environment and use its Python. For example on Ubuntu:
+
+```bash
+python3 -m venv .venv-analysis
+.venv-analysis/bin/python -m pip install -r analysis/requirements.txt
+.venv-analysis/bin/python analysis/charts.py --backend ode
+```
+
+Generate the contact-width improvement figure from a paired session. Both profiles must have matching completed feasible cases. The analysis script rebuilds `results/summaries/run_summary.csv` and writes figures for one backend and experimental session at a time. Use `--session SESSION_PREFIX` to select a prior suite from its attempts CSV. The shipped figures use the independent ODE backend. [Measured before-and-after comparison](results/charts/ode/20261211-030357-a5f30/07_improvement.png).
+
+## How the files fit together
+
+| Location | Purpose |
 | --- | --- |
-| R2027a installation and Python native library | Release marker confirmed. Robot, motor, encoder, GPS, compass, LiDAR, LED and Supervisor bindings imported using the installed Python 3.14.4. |
-| Static scene and assets | An independent reader expanded all six PROTOs using installed R2027a field definitions, resolved local textures and produced the geometry preview. Camera framing and vehicle lights were adjusted after inspection. |
-| Portable steering tests | All three passed with nominal and perturbed starting poses. |
-| Independent rigid-body tests | Three runs using the installed Webots ODE library, reconstructed body, wheel and caster dynamics, static collision bounds and a device adapter running the production controller. With lateral offsets of 0 and ±3 cm, all three confirmed parking at 42.5 s, about (1.000, 2.206) m with a heading of 89.88°. No obstacle contacts occurred. Stops persisted to 47 s. |
-| Live Webots acceptance | Pending. The sandbox denied the desktop connection for both X11 and Wayland before world loading. Live device startup, the native world parser, reset, screenshot export and Windows execution need a desktop run. |
+| `worlds/`, `assets/`, `protos/` | Parking scene, baked textures, seven reusable models including the roadworks obstruction. |
+| `maps/parking.json` | Grid geometry, physical obstacle projections, eight bays, starting pose and entrance. |
+| `controllers/parking_controller/` | Webots devices, navigation state machine, occupancy grid, A*, encoder odometry, scan mapping, safety, motor control, dashboard and telemetry. |
+| `controllers/scenario_monitor/` | Deploys test obstruction, updates visual target marker, observes contacts, pose and velocity, saves native results and screenshots. |
+| `scenarios/` | Case definitions, trial variations and portable world launcher. |
+| `tests/` | Unit tests, batch runner and optional independent ODE evaluation rig. |
+| `analysis/` | PNG chart generator and its optional dependency. |
+| `results/` | Raw traces, plans, summaries, all native attempt statuses, plots and earlier development measurements. |
+| `docs/` | Architecture, algorithms, layout, evaluation protocol, test report, video and presentation guides. |
 
-## Windows sharing
+Read [the algorithms guide](docs/algorithms.md) beside the source, then [the presentation guide](docs/presentation_guide.md). The [recording guide](docs/M3_demo_guide.md) provides a timed 1–2 minute sequence.
 
-Zip the entire **Smart_Parking_Robot** directory, transfer it, and extract it before opening the world. On a computer with Webots R2027a and Python 3, use **File → Open World** as above. If Webots cannot find Python, select that computer's installed `python.exe` in Webots Preferences under the Python command setting. The project contains relative paths and both textures. No source edits or external model downloads are required by the project.
+## Windows and sharing
 
-If Webots and Python are on PATH, these PowerShell commands run from the extracted project folder.
+Extract the complete ZIP into a writable folder. Open the world in Webots R2027a. In Webots Preferences select a compatible local Python command if necessary. From PowerShell in the extracted project, use `python -B scenarios/launch.py B` and `python -B tests/run_suite.py webots`. If the launcher cannot find Webots on PATH, pass `--webots` with the full executable path. Windows charting can use `.venv-analysis\Scripts\python.exe`. The controller, native scenario runner and analysis use portable paths. The optional independent C rig build targets Linux. Windows has not been tested.
 
-```powershell
-webots --mode=realtime .\worlds\smart_parking.wbt
-python -B -m unittest discover -s tests -v
-python -B tests\run_webots.py --runs 3 --capture captures
-```
+## Limitations, sources and disclosure
 
-The runner also accepts `--webots "full path to webots.exe"`.
+A known starting pose and fixed map are required. Odometry drifts with slip or wheel calibration error. A single horizontal LiDAR plane can miss low objects and overhangs. Known low curbs are pre-mapped. A confirmed obstacle can remain in the dynamic layer for 16 s after its last observation. The robot retries a blocked approach for a limited time and holds still on failure. This design targets this miniature parking court.
 
-## M3 extension points
+The lot, parked vehicles, robot, furniture and lettering textures derive from the original DA480 M2 project. The M3 barrier, target marker, algorithms and graphics were developed for this simulation. No separate distribution license was assigned to the project artwork. The baked Lato lettering uses Łukasz Dziedzic’s font under SIL OFL 1.1. Webots and its bundled controller and ODE libraries are supplied by the user's installation. The native adapter follows the installed R2027a LiDAR sample and device definitions.
 
-1. Integrate wheel angle increments using the existing wheel radius and axle track to estimate position and heading.
-2. Enable LiDAR scans, transform readings from the sensor frame, and represent the documented lot and obstacles in a grid.
-3. Feed a planned path to a steering controller, then add obstacle detection and replanning. Keep simulation GPS for independent evaluation.
-4. Compare estimated and reference poses and record the final 1–2 minute demonstration.
-
-## Assets and assistance
-
-The robot, cars, furniture, geometry and texture artwork were created for this submission. No separate redistribution license has been assigned to these original project files. The signs and ground graphics contain rasterized Lato lettering by Łukasz Dziedzic, distributed as a font under the SIL Open Font License 1.1. All lettering is baked into the images. The installed Webots samples and base-node definitions supplied the syntax references. Webots, its controller bindings and ODE are supplied by the recipient's Webots installation.
-
-OpenAI Codex assisted with scene design, modeling, controller implementation, documentation and testing. The student should run the live demonstration and explain the choices and test boundaries in their own words.
+OpenAI Codex assisted with implementation, testing, analysis and writing. The student should perform the native demo, confirm the team’s M1 acceptance criteria and describe their contribution accurately. No commits or remote pushes were made as part of this upgrade. The delivery includes a MANIFEST.sha256 inventory in the project root.

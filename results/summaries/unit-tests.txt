@@ -1,0 +1,30 @@
+test_invalid_encoder (test_mission.MissionChecks.test_invalid_encoder) ... ok
+test_known_initial_yaw (test_mission.MissionChecks.test_known_initial_yaw) ... ok
+test_lost_scan_cuts_motors (test_mission.MissionChecks.test_lost_scan_cuts_motors) ... ok
+test_pivot_uses_side_returns_beyond_front_sector (test_mission.MissionChecks.test_pivot_uses_side_returns_beyond_front_sector) ... ok
+test_static_never_erased (test_mission.MissionChecks.test_static_never_erased) ... ok
+test_unavailable_bay_stays_stopped (test_mission.MissionChecks.test_unavailable_bay_stays_stopped) ... ok
+test_encoder_initialization_reset_straight (test_motion.Motion.test_encoder_initialization_reset_straight) ... ok
+test_motors (test_motion.Motion.test_motors) ... ok
+test_normal_motion (test_motion.Motion.test_normal_motion) ... ok
+test_spin_arc_wrap (test_motion.Motion.test_spin_arc_wrap) ... ok
+test_blocked_goal_and_bounds (test_planner.Planner.test_blocked_goal_and_bounds) ... ok
+test_corner (test_planner.Planner.test_corner) ... ok
+test_empty (test_planner.Planner.test_empty) ... ok
+test_no_path (test_planner.Planner.test_no_path) ... ok
+test_occupied (test_planner.Planner.test_occupied) ... ok
+test_real_map_and_update (test_planner.Planner.test_real_map_and_update) ... ok
+test_wall_detour (test_planner.Planner.test_wall_detour) ... ok
+test_world_grid (test_planner.Planner.test_world_grid) ... ok
+test_all_model_links_resolve (test_project.ProjectChecks.test_all_model_links_resolve) ... ok
+test_bay_data_matches_world (test_project.ProjectChecks.test_bay_data_matches_world) ... ok
+test_calibration_matches_joints (test_project.ProjectChecks.test_calibration_matches_joints) ... ok
+test_fresh_controller_repeats_initial_pose (test_project.ProjectChecks.test_fresh_controller_repeats_initial_pose) ... ok
+test_confirmation_ttl (test_scan.ScanTests.test_confirmation_ttl) ... ok
+test_offsets_invalid_self (test_scan.ScanTests.test_offsets_invalid_self) ... ok
+test_stop_margin_and_side (test_scan.ScanTests.test_stop_margin_and_side) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.715s
+
+OK

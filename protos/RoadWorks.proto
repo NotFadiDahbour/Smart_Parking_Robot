@@ -1,0 +1,31 @@
+#VRML_SIM R2027a utf8
+PROTO RoadWorks [
+  field SFVec3f translation 0 0 -3
+  field SFVec3f size 0.34 0.72 0.65
+] {
+  Solid {
+    translation IS translation
+    name "mobile road works"
+    children [
+      Shape {
+        appearance PBRAppearance { baseColor 0.99 0.36 0.075 metalness 0 roughness 0.58 }
+        geometry DEF BODY Box { size IS size }
+      }
+      Pose {
+        translation 0 0 0.33
+        children [ Shape {
+          appearance PBRAppearance { baseColor 0.95 0.91 0.72 metalness 0 roughness 0.65 }
+          geometry Box { size 0.23 0.63 0.02 }
+        } ]
+      }
+      Pose {
+        translation 0 0 0.405
+        children [ Shape {
+          appearance PBRAppearance { baseColor 1 0.67 0.08 emissiveColor 0.7 0.26 0.01 metalness 0 }
+          geometry Cylinder { radius 0.055 height 0.13 }
+        } ]
+      }
+    ]
+    boundingObject USE BODY
+  }
+}
